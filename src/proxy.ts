@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/env";
 
 const PUBLIC_ADMIN = ["/admin/connexion", "/admin/mot-de-passe-oublie", "/admin/auth/callback"];
 
@@ -10,8 +11,8 @@ const PUBLIC_ADMIN = ["/admin/connexion", "/admin/mot-de-passe-oublie", "/admin/
  */
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = SUPABASE_URL;
+  const key = SUPABASE_ANON_KEY;
   const path = request.nextUrl.pathname;
   const isPublic = PUBLIC_ADMIN.some((p) => path.startsWith(p));
 

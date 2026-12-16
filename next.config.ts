@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
+import { cleanEnvValue, normalizeEnvUrl } from "./src/lib/env-normalize";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL) : null;
+// Une adresse mal saisie (sans https://, avec espaces ou guillemets) est corrigée ;
+// une valeur inutilisable ne fait plus échouer le build : elle est signalée.
+const rawSupabaseUrl = cleanEnvValue(process.env.NEXT_PUBLIC_SUPABASE_URL);
+const normalizedSupabaseUrl = normalizeEnvUrl(rawSupabaseUrl);
+if (rawSupabaseUrl && !normalizedSupabaseUrl) {
+  console.warn("[config] NEXT_PUBLIC_SUPABASE_URL n'est pas une adresse valide (attendu : https://<ref>.supabase.co).");
+}
+const supabaseUrl = normalizedSupabaseUrl ? new URL(normalizedSupabaseUrl) : null;
 const supabaseHost = supabaseUrl?.hostname ?? "localhost";
 // Pile de test locale uniquement (http://localhost) — jamais en production
 const isLocalSupabase = supabaseUrl?.protocol === "http:" && ["localhost", "127.0.0.1"].includes(supabaseHost);
