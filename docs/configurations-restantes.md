@@ -3,10 +3,12 @@
 ## Infrastructure (à faire par le responsable technique)
 - [x] Projet Supabase dédié créé (`mon-bijou-macaron`, réf. `xzgodkjieyaaetglpjzj`, Francfort) et migrations appliquées.
 - [x] Supabase Auth : inscriptions publiques désactivées, mot de passe ≥ 10 caractères.
-- [ ] Supabase Auth : remplacer l'URL du site (actuellement `http://localhost:3100`) et ajouter `https://<domaine>/admin/auth/callback` une fois le domaine connu ; e-mails en français ; SMTP du domaine.
-- [ ] Créer le projet Vercel (le jeton connecté à cette session n'a pas le droit de créer un projet), renseigner les variables (dont `SUPABASE_SERVICE_ROLE_KEY` et `IP_HASH_SALT` secrètes).
+- [x] Supabase Auth : URL du site `https://mon-bijou-macaron.vercel.app` et redirection `https://mon-bijou-macaron.vercel.app/admin/auth/callback` autorisée.
+- [ ] Supabase Auth : e-mails en français ; SMTP du domaine ; mettre à jour l'URL du site lors du passage au domaine personnalisé.
+- [x] Projet Vercel créé depuis le dépôt GitHub, variables renseignées ; site en ligne sur `https://mon-bijou-macaron.vercel.app`.
+- [ ] Vercel : ajouter `NEXT_PUBLIC_SITE_URL=https://mon-bijou-macaron.vercel.app` (adresses canoniques, sitemap) puis redéployer.
 - [ ] Domaine personnalisé + mise à jour de `NEXT_PUBLIC_SITE_URL`.
-- [x] Premier administrateur créé (compte de la personne qui gère le projet). Mot de passe à définir via « Mot de passe oublié ? » une fois le site déployé et l’URL du site mise à jour dans Supabase Auth.
+- [x] Premier administrateur créé (compte de la personne qui gère le projet). E-mail de définition du mot de passe envoyé après le déploiement ; à défaut, utiliser « Mot de passe oublié ? » sur `/admin/connexion`.
 - [ ] Google Search Console (code dans Paramètres › SEO) et envoi du sitemap.
 - [ ] Facultatif : API Instagram Graph (compte professionnel, jeton longue durée en variable d'environnement).
 - [ ] Facultatif : supervision (Vercel Analytics/Speed Insights) — à déclarer dans la politique de confidentialité si activé.
