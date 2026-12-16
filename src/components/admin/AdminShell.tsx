@@ -4,10 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
-  Boxes, CakeSlice, CalendarHeart, ExternalLink, FileClock, FolderTree, Gem, Home, Image as ImageIcon,
-  Inbox, LayoutDashboard, LogOut, Megaphone, Menu, Palette, Settings, Store, Upload, User, Users, X,
+  ExternalLink, FileClock, Image as ImageIcon, Inbox, LayoutDashboard, LogOut, Menu, Settings, Store, User, Users, X,
 } from "lucide-react";
-import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { cn } from "@/lib/cn";
 
 type Item = { href: string; label: string; icon: React.ComponentType<{ className?: string; strokeWidth?: number }>; adminOnly?: boolean; badge?: number };
@@ -23,28 +21,16 @@ export function AdminShell({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  // Le site public est la page vitrine (maquette) : son contenu se gère dans « Site vitrine ».
+  // Les écrans de l'ancien catalogue en base restent accessibles par leur adresse mais ne sont plus au menu.
   const groups: { title: string; items: Item[] }[] = [
     { title: "", items: [
       { href: "/admin", label: "Tableau de bord", icon: LayoutDashboard },
-      { href: "/admin/demandes", label: "Demandes clients", icon: Inbox, badge: newInquiries },
-    ] },
-    { title: "Catalogue", items: [
-      { href: "/admin/produits", label: "Produits", icon: CakeSlice },
-      { href: "/admin/categories", label: "Catégories", icon: FolderTree },
-      { href: "/admin/collections", label: "Collections", icon: Gem },
-      { href: "/admin/saveurs", label: "Saveurs", icon: Palette },
-      { href: "/admin/coffrets", label: "Coffrets", icon: Boxes },
-      { href: "/admin/occasions", label: "Occasions", icon: CalendarHeart },
-    ] },
-    { title: "Site", items: [
-      { href: "/admin/sections", label: "Page d'accueil", icon: Home },
-      { href: "/admin/annonces", label: "Annonces", icon: Megaphone },
+      { href: "/admin/vitrine", label: "Site vitrine", icon: Store },
       { href: "/admin/medias", label: "Médiathèque", icon: ImageIcon },
-      { href: "/admin/instagram", label: "Instagram", icon: InstagramIcon as Item["icon"] },
-      { href: "/admin/boutiques", label: "Boutiques", icon: Store },
+      ...(newInquiries ? [{ href: "/admin/demandes", label: "Demandes clients", icon: Inbox, badge: newInquiries }] : []),
     ] },
     { title: "Gestion", items: [
-      { href: "/admin/import-export", label: "Import / export", icon: Upload },
       { href: "/admin/parametres", label: "Paramètres", icon: Settings, adminOnly: true },
       { href: "/admin/utilisateurs", label: "Utilisateurs", icon: Users, adminOnly: true },
       { href: "/admin/journal", label: "Journal", icon: FileClock, adminOnly: true },

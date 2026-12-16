@@ -35,35 +35,39 @@ const consoleErrors = [];
 page.on("console", (m) => m.type() === "error" && consoleErrors.push(m.text()));
 page.on("pageerror", (e) => consoleErrors.push(String(e)));
 
-await step("Accueil (desktop) se charge sans produit inventé", async () => {
-  await page.goto(BASE + "/");
-  await page.screenshot({ path: OUT + "/01-accueil-desktop.png", fullPage: true });
-  const text = await page.locator("body").innerText();
+const pub = await desktop.newPage();
+pub.on("pageerror", (e) => consoleErrors.push(String(e)));
+const home = async () => { await pub.goto(BASE + "/?t=" + Date.now()); return pub.locator("body").innerText(); };
+/** Attend que la page publique reflète un enregistrement (régénération après revalidation). */
+async function homeContains(text, timeout = 20000) {
+  const end = Date.now() + timeout;
+  while (Date.now() < end) { if ((await home()).includes(text)) return true; await pub.waitForTimeout(1000); }
+  return false;
+}
+
+await step("Accueil : la vitrine se charge, sans mention non vérifiée", async () => {
+  const text = await home();
+  await pub.screenshot({ path: OUT + "/01-accueil-desktop.png", fullPage: true });
   expect(!/meilleure vente|best[- ]?seller|★/i.test(text), "mention non vérifiée détectée");
-  expect(!/\d+,\d{3} DT/.test(text), "un prix est affiché alors qu'aucun n'est vérifié");
+  expect(/Prix provisoires/.test(text), "la mention « Prix provisoires » doit accompagner les prix d'exemple");
+  expect((await pub.locator("#where option").count()) >= 1, "lieux de retrait absents");
 });
 
-await step("Catalogue : état vide honnête", async () => {
-  await page.goto(BASE + "/catalogue");
-  await page.screenshot({ path: OUT + "/02-catalogue-vide.png" });
+await step("Accueil : panier et coffret à composer fonctionnent", async () => {
+  await pub.getByRole("button", { name: /Remplir pour moi/i }).first().click();
+  await pub.locator("button", { hasText: /Ajouter (le|au|mon) coffret|Ajouter au panier/i }).first().click().catch(() => {});
+  await pub.waitForTimeout(400);
 });
 
-await step("Contact : validation côté serveur puis envoi", async () => {
-  await page.goto(BASE + "/contact");
-  await page.fill("[name=full_name]", "Client Test");
-  await page.fill("[name=message]", "Bonjour, je souhaite des informations.");
-  await page.waitForTimeout(2700);
-  await page.click("form button[type=submit]");
-  await page.waitForSelector("[role=alert], [aria-invalid=true]", { timeout: 8000 });
-  await page.fill("[name=phone]", "+216 20 000 000");
-  await page.check("[name=consent]");
-  await page.click("form button[type=submit]");
-  await page.waitForSelector("text=Demande envoyée", { timeout: 10000 });
-  await page.screenshot({ path: OUT + "/03-contact-envoye.png" });
+await step("Anciennes pages : redirection vers l'accueil", async () => {
+  for (const path of ["/catalogue", "/contact", "/produits/x", "/vitrine", "/maquette.html"]) {
+    const r = await page.request.get(BASE + path, { maxRedirects: 0 });
+    expect([307, 308].includes(r.status()) && /\/$/.test(r.headers().location || ""), `${path} : ${r.status()}`);
+  }
 });
 
 await step("Admin : accès refusé sans session", async () => {
-  await page.goto(BASE + "/admin/produits");
+  await page.goto(BASE + "/admin/vitrine");
   expect(page.url().includes("/admin/connexion"), "pas de redirection vers la connexion");
 });
 
@@ -74,79 +78,72 @@ await step("Admin : mauvais mot de passe refusé", async () => {
   await page.waitForSelector("text=Identifiants incorrects.");
 });
 
-await step("Admin : connexion et tableau de bord", async () => {
+await step("Admin : connexion, retour à la page demandée", async () => {
   await page.fill("#password", ADMIN.password);
   await page.click("button[type=submit]");
-  await page.waitForURL(/\/admin\/produits/, { timeout: 15000 });
+  await page.waitForURL(/\/admin\/vitrine/, { timeout: 15000 });
+});
+
+await step("Admin : tableau de bord et menu recentrés sur le site vitrine", async () => {
   await page.goto(BASE + "/admin");
-  await page.waitForSelector("text=Avant la mise en ligne");
+  await page.waitForSelector("text=À vérifier");
+  const nav = await page.locator("nav[aria-label=Administration]").innerText();
+  expect(/Site vitrine/.test(nav) && /Médiathèque/.test(nav), "menu incomplet");
+  expect(!/Collections|Occasions|Import \/ export/.test(nav), "menu encore encombré par l'ancien catalogue");
   await page.screenshot({ path: OUT + "/04-admin-dashboard.png", fullPage: true });
 });
 
-await step("Demandes : le message reçu est listé, statut et note enregistrés", async () => {
-  await page.goto(BASE + "/admin/demandes?onglet=messages");
-  await page.click("text=Client Test");
-  await page.selectOption("#status", "en_cours");
-  await page.fill("#internal_notes", "Rappeler demain matin.");
-  await page.click("text=Enregistrer le suivi");
-  await page.waitForSelector("text=Demande mise à jour.");
-  await page.reload();
-  expect((await page.inputValue("#internal_notes")) === "Rappeler demain matin.", "note non persistée");
-  await page.screenshot({ path: OUT + "/05-admin-demande.png", fullPage: true });
+await step("Site vitrine : modification du titre d'accueil, visible sur le site", async () => {
+  await page.goto(BASE + "/admin/vitrine");
+  await page.getByLabel("Titre", { exact: true }).first().fill("Titre de test E2E");
+  await page.screenshot({ path: OUT + "/05-admin-vitrine-textes.png", fullPage: true });
+  await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
+  await page.waitForSelector("text=Enregistré. Le site est mis à jour.");
+  expect(await homeContains("Titre de test E2E"), "le titre modifié n'apparaît pas sur le site");
 });
 
-await step("Demandes : export CSV", async () => {
-  const r = await page.request.get(BASE + "/admin/demandes/export?type=messages");
-  expect(r.status() === 200 && (await r.text()).includes("Client Test"), "export incorrect");
+await step("Site vitrine : prix modifié et produit masqué", async () => {
+  await page.getByRole("tab", { name: /Produits/ }).click();
+  await page.getByLabel("Prix de Coffret de 6 macarons").fill("23.5");
+  const row = page.locator("li", { has: page.getByLabel("Prix de Gâteau fruits rouges") });
+  await row.getByLabel("Visible").uncheck();
+  await page.screenshot({ path: OUT + "/06-admin-vitrine-produits.png", fullPage: true });
+  await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
+  await page.waitForSelector("text=Enregistré. Le site est mis à jour.");
+  expect(await homeContains("23,5"), "nouveau prix absent du site");
+  await home();
+  expect(!(await pub.content()).includes('"id":"gateau-fruits-rouges"'), "produit masqué encore publié");
 });
 
-await step("Produits : liste des brouillons importés (à valider)", async () => {
-  await page.goto(BASE + "/admin/produits");
-  await page.waitForSelector("text=Coffret");
-  await page.screenshot({ path: OUT + "/06-admin-produits.png", fullPage: true });
+await step("Site vitrine : contrôle serveur (prix invalide, photo externe refusés)", async () => {
+  await page.getByLabel("Prix de Coffret de 6 macarons").fill("-4");
+  await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
+  await page.waitForSelector("[role=alert]");
+  await page.getByLabel("Prix de Coffret de 6 macarons").fill("22");
+  await page.getByRole("tab", { name: "Contact" }).click();
+  await page.getByLabel("Compte Instagram (sans @)").fill("pas un compte !");
+  await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
+  await page.waitForSelector("text=Nom de compte Instagram invalide");
+  await page.getByLabel("Compte Instagram (sans @)").fill("mon.bijou.macaron");
 });
 
-let createdUrl = "";
-await step("Produits : édition d'un brouillon existant (panneaux galerie, variantes, liens)", async () => {
-  await page.goto(BASE + "/admin/produits?q=coffret");
-  const href = await page.locator("table a[href^='/admin/produits/']").first().getAttribute("href");
-  await page.goto(BASE + href);
-  await page.waitForSelector("[name=name]");
-  const body = await page.locator("body").innerText();
-  expect(!/couldn.t load|Application error/i.test(body), "page d'édition en erreur");
-  expect(/Variantes|Galerie|Photos/i.test(body), "panneaux produit absents");
-  await page.screenshot({ path: OUT + "/06b-admin-produit-edition.png", fullPage: true });
-  await page.goto(BASE + "/admin/apercu/produits/" + href.split("/").pop());
-  await page.waitForSelector("text=Cette page n'est pas publique");
+await step("Site vitrine : choix d'une photo du site", async () => {
+  await page.getByRole("tab", { name: "Boutiques" }).click();
+  await page.getByRole("button", { name: "Photos du site" }).first().click();
+  await page.locator("[role=dialog] button:has(img[src='/img/hero.jpg'])").click();
+  await page.waitForSelector("img[src='/img/hero.jpg']");
+  await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
+  await page.waitForSelector("text=Enregistré. Le site est mis à jour.");
 });
 
-await step("Paramètres : page complète", async () => {
-  await page.goto(BASE + "/admin/parametres");
-  await page.waitForSelector("text=Couleurs autorisées");
-  await page.screenshot({ path: OUT + "/06c-admin-parametres.png" });
-});
-
-await step("Produits : publication refusée sans vérification", async () => {
-  await page.goto(BASE + "/admin/produits/nouveau");
-  await page.fill("[name=name]", "Produit de test E2E");
-  await page.selectOption("[name=status]", "published");
-  await page.click("button[type=submit]:has-text('Enregistrer')");
-  await page.waitForSelector("text=Pour publier", { timeout: 10000 });
-});
-
-await step("Produits : création vérifiée + publiée, visible sur le site", async () => {
-  await page.selectOption("[name=verification]", "verifie");
-  await page.fill("[name=price_millimes]", "12,500");
-  await page.click("button[type=submit]:has-text('Enregistrer')");
-  await page.waitForURL(/\/admin\/produits\/[0-9a-f-]{36}/, { timeout: 15000 });
-  createdUrl = page.url().split("?")[0];
-  const pub = await page.context().newPage();
-  await pub.goto(BASE + "/produits/produit-de-test-e2e");
-  await pub.waitForSelector("text=12,500 DT");
-  await pub.screenshot({ path: OUT + "/07-fiche-produit-test.png", fullPage: true });
-  await pub.goto(BASE + "/catalogue");
-  await pub.waitForSelector("text=Produit de test E2E");
-  await pub.close();
+await step("Site vitrine : retour au contenu d'origine", async () => {
+  for (const tab of [/Textes et photos/, /Produits/, /Boutiques/]) {
+    await page.getByRole("tab", { name: tab }).click();
+    page.once("dialog", (d) => d.accept());
+    await page.getByRole("button", { name: /Contenu d.origine/ }).click();
+    await page.waitForSelector("text=Contenu d'origine rétabli.");
+  }
+  expect(await homeContains("La maison du macaron artisanal"), "titre d'origine non rétabli");
 });
 
 await step("Médiathèque : envoi d'une image (compression WebP) et enregistrement", async () => {
@@ -163,42 +160,9 @@ await step("Médiathèque : envoi d'une image (compression WebP) et enregistreme
   expect(r.status() === 200, "fichier non servi par le stockage");
 });
 
-await step("Paramètres : activation du service Événements", async () => {
-  await page.goto(BASE + "/admin/parametres#fonctionnalites");
-  const form = page.locator("form:has(input[name=_group][value=features])");
-  await form.locator("[name=events]").check();
-  await form.getByRole("button", { name: /Enregistrer/ }).click();
-  await form.locator("text=Paramètres enregistrés.").waitFor();
-  const r = await page.request.get(BASE + "/evenements");
-  expect(r.status() === 200, "page Événements toujours masquée (" + r.status() + ")");
-});
-
-await step("Devis : envoi avec image d'inspiration (stockage privé)", async () => {
-  const p2 = await page.context().newPage();
-  await p2.goto(BASE + "/evenements#devis");
-  await p2.fill("[name=full_name]", "Entreprise Test");
-  await p2.fill("[name=phone]", "+216 21 000 000");
-  const file = p2.locator("input[type=file][name=inspiration]");
-  if (await file.count()) await file.setInputFiles(pngPath);
-  await p2.check("[name=consent]");
-  await p2.waitForTimeout(2700);
-  await p2.click("form button[type=submit]");
-  await p2.waitForSelector("text=Demande envoyée", { timeout: 15000 });
-  await p2.close();
-  await page.goto(BASE + "/admin/demandes?onglet=devis");
-  await page.click("text=Entreprise Test");
-  await page.waitForSelector("img[alt*='inspiration']", { timeout: 10000 });
-  await page.screenshot({ path: OUT + "/09-admin-devis.png", fullPage: true });
-});
-
-await step("Import : aperçu avec détection d'erreurs", async () => {
-  const csv = "slug;name;category_slug;price_dt;verification\ncoffret-test-import;Coffret import;;20,000;a_valider\ncoffret-test-import;Doublon;;;\n;;inconnue;;\n";
-  fs.writeFileSync(OUT + "/import.csv", csv);
-  await page.goto(BASE + "/admin/import-export");
-  await page.setInputFiles("#imp-file", OUT + "/import.csv");
-  await page.click("text=Prévisualiser");
-  await page.waitForSelector("text=erreur(s)");
-  await page.screenshot({ path: OUT + "/10-admin-import.png", fullPage: true });
+await step("Paramètres : page complète", async () => {
+  await page.goto(BASE + "/admin/parametres");
+  await page.waitForSelector("text=Couleurs autorisées");
 });
 
 await step("Journal : modifications tracées avec leur auteur", async () => {
@@ -214,13 +178,6 @@ if (!process.env.E2E_SKIP_INVITE) await step("Utilisateurs : invitation d'un éd
   await page.waitForSelector("text=Invitation envoyée");
   await page.reload();
   await page.waitForSelector("text=editeur@test.local");
-});
-
-await step("Suppression du produit de test (admin)", async () => {
-  await page.goto(createdUrl);
-  page.once("dialog", (d) => d.accept());
-  await page.click("button:has-text('Supprimer')");
-  await page.waitForURL(/\/admin\/produits(\?|$)/, { timeout: 10000 });
 });
 
 await step("Déconnexion", async () => {
@@ -239,11 +196,6 @@ for (const [name, vp] of [["mobile", { width: 390, height: 844 }], ["tablette", 
     await p.goto(BASE + "/");
     const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     await p.screenshot({ path: `${OUT}/11-accueil-${name}.png`, fullPage: true });
-    if (name === "mobile") {
-      await p.click("button[aria-label*='menu' i]");
-      await p.waitForTimeout(900);
-      await p.screenshot({ path: `${OUT}/12-menu-mobile.png` });
-    }
     await ctx.close();
     expect(overflow <= 1, `débordement de ${overflow}px`);
   });

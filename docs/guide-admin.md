@@ -2,6 +2,27 @@
 
 Adresse : `https://<domaine>/admin`. Connexion par e-mail et mot de passe (lien « Mot de passe oublié ? » sur la page de connexion).
 
+## Le site public = la page vitrine (décembre 2026)
+Le site public est la page unique issue de la maquette de la maison. **Tout son contenu se modifie dans « Site vitrine »** (menu de gauche), par les administrateurs et les éditeurs :
+
+| Onglet | Ce qu'on y change |
+|---|---|
+| Textes et photos | Titre de l'onglet, logo, description Google, bannière d'accueil, encart saisonnier (Noël, masquable), Événements, La maison, mentions sous les produits, mention allergènes, mention « Prix provisoires » (laisser vide pour la masquer) |
+| Produits | Nom, prix (DT), visible / masqué, description, catégorie, photo, « sur commande », ordre de mise en avant ; ajout, suppression, réordonnancement |
+| Catégories | Les filtres au-dessus des produits (« Tout » est automatique) |
+| Parfums | Les parfums du coffret à composer : nom, couleurs coque / garniture, photo |
+| Coffret à composer | Tailles (nombre de macarons) et prix |
+| Boutiques | Nom, type, horaires affichés, heures d'ouverture / fermeture (badge « Ouvert maintenant »), lien itinéraire, photo ; leur nom alimente le choix du lieu de retrait |
+| Contact | Téléphone, compte Instagram, Facebook, Glovo |
+
+- Chaque onglet s'**enregistre séparément** (pastille rose = modifications non enregistrées). Le site est mis à jour immédiatement après l'enregistrement.
+- **Contenu d'origine** remet l'onglet tel qu'il était dans la maquette.
+- Photos : « Photos du site » (les photos livrées avec la maquette) ou « Médiathèque » (import de nouvelles photos). Une photo de la médiathèque n'est acceptée que si ses droits sont **« Utilisation autorisée »**.
+- Le serveur refuse les valeurs invalides (prix négatif, lien non https, compte Instagram mal écrit, doublons, heures incohérentes) et toutes les modifications sont tracées dans le Journal.
+- Les prix de la maquette sont **provisoires** : confirmez-les, puis videz la mention « Prix provisoires ». La mention allergènes doit être validée par la maison.
+
+Les écrans de l'ancien catalogue en base (produits, collections, saveurs, coffrets, occasions, accueil, annonces, Instagram, import / export) ne servent plus au site public : ils sont retirés du menu mais restent accessibles par leur adresse (`/admin/produits`, etc.) pour consultation. Les sections ci-dessous les décrivent.
+
 ## Règle d'or : vérifier avant de publier
 Chaque fiche a deux réglages :
 - **Statut** : Brouillon (invisible), Publié, Archivé.
@@ -18,7 +39,7 @@ Seule une fiche **Vérifiée** peut être **Publiée** (la base de données le r
 | Paramètres, utilisateurs, journal | oui | non |
 
 ## Tableau de bord
-Compteurs réels (produits publiés, brouillons, à valider, demandes nouvelles…), dernières demandes, activité récente et checklist « Avant la mise en ligne ».
+Compteurs du site vitrine (produits visibles / masqués, catégories, parfums, médias), liste « À vérifier » (prix provisoires, produits sans photo ou sans catégorie, droits des photos, mentions légales), résumé du site et activité récente.
 
 ## Produits
 1. **Produits › Nouveau** : nom (l'adresse de page se remplit seule), catégorie, type, période, disponibilité.
