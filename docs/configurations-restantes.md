@@ -6,7 +6,7 @@
 - [x] Supabase Auth : URL du site `https://mon-bijou-macaron.vercel.app` et redirection `https://mon-bijou-macaron.vercel.app/admin/auth/callback` autorisée.
 - [ ] Supabase Auth : e-mails en français ; SMTP du domaine ; mettre à jour l'URL du site lors du passage au domaine personnalisé.
 - [x] Projet Vercel créé depuis le dépôt GitHub, variables renseignées ; site en ligne sur `https://mon-bijou-macaron.vercel.app`.
-- [ ] Vercel : ajouter `NEXT_PUBLIC_SITE_URL=https://mon-bijou-macaron.vercel.app` (adresses canoniques, sitemap) puis redéployer.
+- [x] Adresse publique (canonique, sitemap) : déduite automatiquement de l'adresse de production Vercel. Définir `NEXT_PUBLIC_SITE_URL` uniquement lors du passage à un domaine personnalisé.
 - [ ] Domaine personnalisé + mise à jour de `NEXT_PUBLIC_SITE_URL`.
 - [x] Premier administrateur créé (compte de la personne qui gère le projet). E-mail de définition du mot de passe envoyé après le déploiement ; à défaut, utiliser « Mot de passe oublié ? » sur `/admin/connexion`.
 - [ ] Google Search Console (code dans Paramètres › SEO) et envoi du sitemap.
