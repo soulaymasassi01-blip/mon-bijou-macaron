@@ -1,0 +1,30 @@
+{
+  "avertissement": "Points de vente à CONFIRMER. Enregistrés en brouillon dans la base.",
+  "boutiques": [
+    {
+      "slug": "el-menzah-5",
+      "nom": "Mon Bijou Macaron — El Menzah 5",
+      "adresse_relevee": "02 bis rue de la Liberté, El Menzah 5, Ariana 2091",
+      "adresse_brief": "Rue de la Liberté",
+      "telephone": "+216 94 306 482",
+      "horaires_releves": "Tous les jours 10h–20h (bio Instagram, extrait moteur de recherche)",
+      "sources": [
+        "extrait bio Instagram",
+        "annuaires plurielle.tn / wanderboat.ai",
+        "page Facebook (extrait)",
+        "brief client"
+      ],
+      "statut": "brouillon — à confirmer"
+    },
+    {
+      "slug": "la-marsa",
+      "nom": "Mon Bijou Macaron — La Marsa",
+      "adresse_relevee": "Corner au Monoprix Zéphyr, La Marsa (extrait bio Instagram)",
+      "adresse_brief": "25, rue des Fleurs, La Marsa",
+      "telephone_brief": "+216 55 663 322",
+      "horaires_releves": "10h–19h30 (extrait bio Instagram)",
+      "contradiction": "Le brief indique 25 rue des Fleurs ; les sources publiques évoquent un corner au Monoprix Zéphyr. Adresse à trancher par la marque.",
+      "statut": "brouillon — à confirmer"
+    }
+  ]
+}

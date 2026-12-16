@@ -1,0 +1,41 @@
+{
+  "avertissement": "Aucune photographie n'a pu être récupérée : Instagram exige une connexion pour consulter le profil (pas de contournement). Aucun visuel généré n'est présenté comme un produit réel.",
+  "photos_disponibles": [],
+  "a_fournir": [
+    {
+      "usage": "Logo officiel (SVG ou PNG transparent, versions claire et sombre)",
+      "dossier": "logo",
+      "priorite": "haute"
+    },
+    {
+      "usage": "Favicon carré",
+      "dossier": "logo",
+      "priorite": "moyenne"
+    },
+    {
+      "usage": "Visuel principal de l'accueil (paysage, ≥ 2400 px) ou vidéo courte",
+      "dossier": "bannieres",
+      "priorite": "haute"
+    },
+    {
+      "usage": "Une photo par produit validé (fond neutre, 4:5 recommandé)",
+      "dossier": "macarons / coffrets",
+      "priorite": "haute"
+    },
+    {
+      "usage": "Photos des boutiques (façade, comptoir)",
+      "dossier": "boutiques",
+      "priorite": "moyenne"
+    },
+    {
+      "usage": "Photos d'événements réalisés (avec accord des clients)",
+      "dossier": "evenements",
+      "priorite": "basse"
+    },
+    {
+      "usage": "Publications Instagram de la marque à mettre en avant (droits confirmés)",
+      "dossier": "instagram",
+      "priorite": "moyenne"
+    }
+  ]
+}
