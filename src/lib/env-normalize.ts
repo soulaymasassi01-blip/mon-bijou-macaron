@@ -29,3 +29,15 @@ export function normalizeEnvUrl(value: string | undefined | null): string {
     return "";
   }
 }
+
+/** Clé publique Supabase plausible : ASCII, jeton JWT ou clé « publishable ». */
+export function isPlausiblePublicKey(key: string): boolean {
+  if (!key || !/^[\x21-\x7e]+$/.test(key)) return false;
+  return key.startsWith("sb_publishable_") || /^[\w-]+\.[\w-]+\.[\w-]+$/.test(key);
+}
+
+/** Clé serveur plausible : ASCII, jeton JWT ou clé « secret ». */
+export function isPlausibleSecretKey(key: string): boolean {
+  if (!key || !/^[\x21-\x7e]+$/.test(key)) return false;
+  return key.startsWith("sb_secret_") || /^[\w-]+\.[\w-]+\.[\w-]+$/.test(key);
+}

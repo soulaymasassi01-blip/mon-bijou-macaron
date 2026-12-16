@@ -20,3 +20,19 @@ describe("variables d'environnement saisies à la main", () => {
     expect(cleanEnvValue(" cle\n")).toBe("cle");
   });
 });
+
+import { isPlausiblePublicKey, isPlausibleSecretKey } from "@/lib/env-normalize";
+
+describe("validité du format des clés", () => {
+  it("refuse une clé contenant un caractère parasite", () => {
+    expect(isPlausiblePublicKey("eyJhbGciOi.eyJyb2xlIjoi›YW5vbiJ9.sig")).toBe(false);
+    expect(isPlausiblePublicKey("")).toBe(false);
+    expect(isPlausiblePublicKey("Project Settings › API")).toBe(false);
+  });
+  it("accepte un jeton JWT ou une clé publishable", () => {
+    expect(isPlausiblePublicKey("eyJhbGciOi.eyJyb2xlIjoiYW5vbiJ9.c2ln")).toBe(true);
+    expect(isPlausiblePublicKey("sb_publishable_abc123")).toBe(true);
+    expect(isPlausibleSecretKey("sb_secret_abc123")).toBe(true);
+    expect(isPlausibleSecretKey("sb_secret_abc 123")).toBe(false);
+  });
+});

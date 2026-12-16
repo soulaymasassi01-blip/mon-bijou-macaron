@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { publicClient } from "@/lib/supabase/public";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "@/lib/env";
+import { PUBLIC_KEY_SOURCE, SUPABASE_URL, SUPABASE_ANON_KEY } from "@/lib/env";
+import { cleanEnvValue, isPlausibleSecretKey } from "@/lib/env-normalize";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +18,8 @@ export async function GET() {
     hote_supabase: SUPABASE_URL ? new URL(SUPABASE_URL).host : null,
     chemin_supabase: SUPABASE_URL ? new URL(SUPABASE_URL).pathname : null,
     type_cle_publique: keyKind,
+    source_cle_publique: PUBLIC_KEY_SOURCE,
+    cle_serveur_valide: isPlausibleSecretKey(cleanEnvValue(process.env.SUPABASE_SERVICE_ROLE_KEY)),
   };
   if (db) {
     for (const table of ["site_settings", "homepage_sections", "media"] as const) {
