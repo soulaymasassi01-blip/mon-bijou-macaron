@@ -1,34 +1,36 @@
-# Design system (provisoire)
+# Design system — style « boutique au store rayé »
 
-> **Palette et typographies provisoires** : elles ne constituent pas la charte officielle de la marque. Les couleurs sont modifiables dans *Paramètres › Couleurs autorisées* ; la case « Palette validée » indique qu'elles sont devenues officielles.
+> **Origine** : palette, typographies et motifs repris de la maquette fournie par la propriétaire (décembre 2026) : encre prune, rose framboise, bleu aqua, store rayé bleu et blanc des boutiques, étiquette festonnée du logo. Tant qu'elle n'a pas été confirmée comme charte officielle, la case « Palette validée » reste décochée dans *Paramètres › Couleurs autorisées*, où les couleurs restent modifiables.
 
 ## Principes
-Élégance pâtissière, beaucoup d'air, contrastes doux, détails fins (filets champagne, arches). À éviter : emojis, dégradés artificiels, cartes très arrondies, couleurs agressives, codes « SaaS ». Rayons de 2 px maximum.
+Une boutique de quartier soignée : fonds blancs et aqua, store rayé sous l'en-tête, boutons carrés, texte en casse normale, photos des créations mises en avant. À éviter : emojis, dégradés artificiels, cartes très arrondies, codes « SaaS ».
 
 ## Couleurs (jetons `--color-*`)
+Les noms historiques des jetons sont conservés pour ne pas toucher aux composants.
+
 | Jeton | Valeur | Usage |
 |---|---|---|
-| cream | #FBF6EF | Fond principal |
-| ivory | #FFFDF9 | Surfaces, cartes |
-| powder | #E9C4C4 | Aplats doux, illustrations |
-| rose | #B86F7C | Accents décoratifs |
-| rose-deep | #8B4654 | Texte d'accent (contraste AA) |
-| pistachio | #B9C7A1 | Accents secondaires |
-| pistachio-deep | #5F6F45 | Messages de succès |
-| cocoa | #3B2621 | Texte, boutons principaux |
-| cocoa-soft | #6B5048 | Texte secondaire |
-| champagne | #C9A86A | Filets, surtitres |
-| champagne-deep | #8A6A2E | Surtitres sur fond clair (contraste AA) |
-| line | #E8DCCB | Bordures |
+| cream / ivory | #FFFFFF | Fond, surfaces |
+| powder | #FBDBE5 | Rose pâle : aplats, sections |
+| rose | #C22D66 | Framboise : boutons principaux |
+| rose-deep | #A02152 | Survol des boutons, texte d'accent, surtitres |
+| pistachio | #D1EBF1 | Aqua : bannière, sections |
+| pistachio-deep | #1F6B78 | Messages de succès, texte sur aqua |
+| cocoa | #43264D | Encre prune : texte, pied de page |
+| cocoa-soft | #6F5578 | Texte secondaire |
+| champagne | #8CCFDB | Bleu du store : rayures, filets, texte sur fond prune |
+| champagne-deep | #1F6B78 | Texte bleu sur fond clair |
+| line | #E6DBE9 | Bordures |
+| sky | #DBE8FA | Fond bleu pâle (événements) |
 
-Contraste mesuré sur crème (WCAG) : cacao 13,2:1 ; cacao-soft 6,8:1 ; rose-deep 6,3:1 ; pistachio-deep 5,1:1 ; champagne-deep 4,7:1 (AA). Le champagne clair (2,1:1) est réservé aux filets décoratifs et au texte sur fond cacao.
+Contraste mesuré (WCAG) — sur blanc : prune 12,9:1 ; prune-soft 6,5:1 ; framboise 5,4:1 (texte blanc sur bouton framboise : 5,4:1) ; rose-deep 7,4:1 ; bleu foncé 6,1:1. Sur aqua : prune 10,4:1 ; rose-deep 6,0:1 ; bleu foncé 4,9:1. Le bleu du store (1,7:1 sur blanc) est réservé aux rayures, aux filets et au texte sur fond prune.
 
 ## Typographies (auto-hébergées, @fontsource)
-- **Cormorant Garamond** — titres (`.display-xl/lg/md`), italique pour les accents.
-- **Jost** (variable) — texte courant, surtitres en capitales espacées (`.eyebrow`), boutons.
+- **Gilda Display** — titres (`.display-xl/lg/md`).
+- **Jost** (variable) — texte courant (17 px), surtitres (`.eyebrow`), boutons, en casse normale.
 
 ## Composants (src/app/globals.css)
-`.container-page`, `.eyebrow`, `.display-*`, `.lead`, `.btn` + `.btn-primary | .btn-outline | .btn-light`, `.link-underline`, `.facet-rule` (filet orné), `.field-label`, `.field`, `.prose-mbm`.
+`.awning` (store rayé), `.scallop` (pastille festonnée), `.container-page`, `.eyebrow`, `.display-*`, `.lead`, `.btn` + `.btn-primary | .btn-outline | .btn-light`, `.link-underline`, `.facet-rule` (filet orné), `.field-label`, `.field`, `.prose-mbm`.
 
 ## Mouvement
 Apparitions discrètes (`Reveal`, translation 12–16 px, 0,6–0,8 s, courbe `ease-soft`). `prefers-reduced-motion` désactive toutes les animations.

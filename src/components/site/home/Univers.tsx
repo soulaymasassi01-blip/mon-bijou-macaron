@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Category, HomepageSection } from "@/lib/types";
 
-const TINTS = ["#E9C4C4", "#B9C7A1", "#C9A86A", "#D9B8A6"];
+const TINTS = ["#F0A3AE", "#B9C24A", "#8CCFDB", "#A678AD"];
 
 export function Univers({ section, categories }: { section: HomepageSection; categories: Category[] }) {
   const roots = categories.filter((c) => !c.parent_id).slice(0, 4);
@@ -23,13 +23,13 @@ export function Univers({ section, categories }: { section: HomepageSection; cat
                 {c.cover ? (
                   <MediaImage media={c.cover} sizes="(min-width: 768px) 55vw, 100vw" className="transition-transform duration-[1.4s] group-hover:scale-[1.04]" />
                 ) : (
-                  <div className="absolute inset-0 flex items-center justify-center" style={{ background: `color-mix(in srgb, ${TINTS[i % 4]} 30%, #FFFDF9)` }}>
+                  <div className="absolute inset-0 flex items-center justify-center" style={{ background: `color-mix(in srgb, ${TINTS[i % 4]} 30%, #FFFFFF)` }}>
                     <MacaronArt shell={TINTS[i % 4]} className="w-2/5 max-w-56" />
                   </div>
                 )}
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-cocoa/70 to-transparent p-6 pt-24 text-ivory md:p-8">
                   <h3 className="text-[2rem] md:text-[2.4rem]">{c.name}</h3>
-                  <span className="mt-2 inline-block text-[0.7rem] uppercase tracking-[0.22em] text-ivory/90">Découvrir</span>
+                  <span className="mt-2 inline-block text-[0.95rem] text-ivory/90">Découvrir</span>
                 </div>
               </Link>
             </Reveal>

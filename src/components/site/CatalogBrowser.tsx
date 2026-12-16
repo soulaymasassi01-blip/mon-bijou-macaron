@@ -105,7 +105,7 @@ export function CatalogBrowser({
         </fieldset>
       ) : null}
       {activeCount ? (
-        <button type="button" onClick={reset} className="link-underline text-[0.74rem] uppercase tracking-[0.18em]">
+        <button type="button" onClick={reset} className="link-underline text-[0.95rem]">
           Réinitialiser les filtres
         </button>
       ) : null}

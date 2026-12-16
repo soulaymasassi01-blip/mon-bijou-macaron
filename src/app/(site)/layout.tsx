@@ -22,7 +22,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       {settings.features.announcement_bar ? <AnnouncementBar banners={banners} /> : null}
       <SiteHeader nav={nav} logoUrl={logoUrl} brandName={settings.identity.brand_name} showStores={stores.length > 0} />
       <main id="contenu" className="flex-1">{children}</main>
-      <SiteFooter settings={settings} nav={nav} stores={stores} logoUrl={mediaUrl(logoDark)} />
+      <SiteFooter settings={settings} nav={nav} stores={stores} logoUrl={mediaUrl(logoDark) ?? logoUrl} />
       <JsonLd data={localBusinessJsonLd(settings, stores, logoUrl)} />
     </div>
   );

@@ -26,7 +26,7 @@ export function ArtOffrir({
           {section.subtitle ? <p className="lead mt-4">{section.subtitle}</p> : null}
           {occasions.length ? (
             <div className="mt-10">
-              <p className="text-[0.7rem] uppercase tracking-[0.2em] text-cocoa-soft">Par occasion</p>
+              <p className="text-[0.95rem] text-cocoa-soft">Par occasion</p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {occasions.map((o) => (
                   <li key={o.id}>

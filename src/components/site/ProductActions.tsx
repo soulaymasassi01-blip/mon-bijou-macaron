@@ -84,11 +84,11 @@ export function ProductActions({
         </Link>
         <Link href={quoteHref} className="btn btn-outline">Demander un devis</Link>
       </div>
-      <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[0.74rem] uppercase tracking-[0.18em]">
+      <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[0.95rem]">
         {hasStores ? (
           <Link href="/boutiques" className="link-underline inline-flex items-center gap-2"><MapPin className="size-4" strokeWidth={1.4} aria-hidden />Trouver une boutique</Link>
         ) : null}
-        <button type="button" onClick={share} className="link-underline inline-flex items-center gap-2 uppercase">
+        <button type="button" onClick={share} className="link-underline inline-flex items-center gap-2">
           {copied ? <Check className="size-4" strokeWidth={1.4} aria-hidden /> : <Share2 className="size-4" strokeWidth={1.4} aria-hidden />}
           {copied ? "Lien copié" : "Partager"}
         </button>

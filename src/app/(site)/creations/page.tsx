@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   path: "/creations",
 });
 
-const TINTS = ["#E9C4C4", "#B9C7A1", "#C9A86A", "#D9B8A6"];
+const TINTS = ["#F0A3AE", "#B9C24A", "#8CCFDB", "#A678AD"];
 
 export default async function CreationsPage() {
   const [categories, products] = await Promise.all([getCategories(), getPublishedProducts()]);
@@ -40,7 +40,7 @@ export default async function CreationsPage() {
               <li key={c.id}>
                 <Link href={`/categories/${c.slug}`} className="group block">
                   <div className="relative aspect-[4/5] overflow-hidden bg-ivory">
-                    {c.cover ? <MediaImage media={c.cover} sizes="(min-width: 1024px) 33vw, 50vw" className="transition-transform duration-[1.4s] group-hover:scale-[1.04]" /> : <div className="flex size-full items-center justify-center" style={{ background: `color-mix(in srgb, ${TINTS[i % 4]} 28%, #FFFDF9)` }}><MacaronArt shell={TINTS[i % 4]} className="w-1/2" /></div>}
+                    {c.cover ? <MediaImage media={c.cover} sizes="(min-width: 1024px) 33vw, 50vw" className="transition-transform duration-[1.4s] group-hover:scale-[1.04]" /> : <div className="flex size-full items-center justify-center" style={{ background: `color-mix(in srgb, ${TINTS[i % 4]} 28%, #FFFFFF)` }}><MacaronArt shell={TINTS[i % 4]} className="w-1/2" /></div>}
                   </div>
                   <h2 className="mt-5 text-[2.2rem]">{c.name}</h2>
                   <p className="text-sm text-cocoa-soft">{count(c.id)} création{count(c.id) > 1 ? "s" : ""}</p>

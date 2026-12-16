@@ -49,9 +49,9 @@ export function ServicePage({
               ) : (
                 <div className="flex size-full items-center justify-center bg-powder/30" aria-hidden>
                   <div className="relative w-2/3">
-                    <MacaronArt shell="#C9A86A" className="w-full" />
-                    <MacaronArt shell="#E9C4C4" className="-mt-[38%] w-full" />
-                    <MacaronArt shell="#B9C7A1" className="-mt-[38%] w-full" />
+                    <MacaronArt shell="#8CCFDB" className="w-full" />
+                    <MacaronArt shell="#F0A3AE" className="-mt-[38%] w-full" />
+                    <MacaronArt shell="#B9C24A" className="-mt-[38%] w-full" />
                   </div>
                 </div>
               )}
@@ -65,7 +65,7 @@ export function ServicePage({
             <ul className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
               {offers.map((o, i) => (
                 <li key={o} className="bg-ivory p-8">
-                  <span className="font-display text-xl italic text-champagne-deep">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-xl text-champagne-deep">{String(i + 1).padStart(2, "0")}</span>
                   <p className="mt-3 font-display text-[1.7rem]">{o}</p>
                 </li>
               ))}

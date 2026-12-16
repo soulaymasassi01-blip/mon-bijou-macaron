@@ -30,7 +30,7 @@ export function SiteFooter({
           <Logo url={logoUrl} name={settings.identity.brand_name} light className="!items-start" />
           {settings.identity.baseline ? <p className="mt-6 max-w-xs text-sm text-ivory/70">{settings.identity.baseline}</p> : null}
           {socials.length ? (
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.74rem] uppercase tracking-[0.18em]">
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem]">
               {socials.map((s) => (
                 <li key={s.label}>
                   <a href={s.href} target="_blank" rel="noopener noreferrer" className="link-underline">{s.label}</a>

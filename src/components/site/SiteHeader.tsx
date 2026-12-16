@@ -65,8 +65,8 @@ export function SiteHeader({
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b transition-colors duration-500",
-        scrolled ? "border-line bg-cream/95 backdrop-blur-md" : "border-transparent bg-cream",
+        "sticky top-0 z-40 transition-colors duration-500",
+        scrolled ? "bg-cream/95 backdrop-blur-md" : "bg-cream",
       )}
     >
       <div className="container-page grid h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center md:h-24">
@@ -83,7 +83,7 @@ export function SiteHeader({
             <Menu className="size-5" strokeWidth={1.4} />
           </button>
           <nav aria-label="Navigation principale" className="hidden lg:block">
-            <ul className="flex items-center gap-7 text-[0.74rem] uppercase tracking-[0.18em]">
+            <ul className="flex items-center gap-7 text-[0.95rem]">
               {nav.slice(0, 3).map((item) => (
                 <NavLink key={item.href} item={item} active={isActive(item.href)} open={openDropdown === item.href} setOpen={setOpenDropdown} />
               ))}
@@ -98,7 +98,7 @@ export function SiteHeader({
         {/* Droite */}
         <div className="flex items-center justify-end gap-1 lg:gap-7">
           <nav aria-label="Navigation secondaire" className="hidden lg:block">
-            <ul className="flex items-center gap-7 text-[0.74rem] uppercase tracking-[0.18em]">
+            <ul className="flex items-center gap-7 text-[0.95rem]">
               {nav.slice(3).map((item) => (
                 <NavLink key={item.href} item={item} active={isActive(item.href)} open={openDropdown === item.href} setOpen={setOpenDropdown} />
               ))}
@@ -121,6 +121,10 @@ export function SiteHeader({
             Nous contacter
           </Link>
         </div>
+      </div>
+      {/* Store rayé des boutiques */}
+      <div className="awning-shade" aria-hidden>
+        <div className="awning" />
       </div>
 
       {/* Menu mobile */}
@@ -157,7 +161,7 @@ export function SiteHeader({
                       <ul className="mb-3 ml-1 space-y-1 border-l border-line pl-4">
                         {item.children.map((c) => (
                           <li key={c.href}>
-                            <Link href={c.href} onClick={closeAll} className="block py-1.5 text-sm uppercase tracking-[0.14em] text-cocoa-soft">
+                            <Link href={c.href} onClick={closeAll} className="block py-1.5 text-sm text-cocoa-soft">
                               {c.label}
                             </Link>
                           </li>
@@ -209,7 +213,7 @@ function NavLink({
       </Link>
       {hasChildren && open ? (
         <div className="absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-5">
-          <ul className="border border-line bg-ivory p-3 normal-case tracking-normal shadow-[0_18px_40px_-24px_rgba(59,38,33,0.35)]">
+          <ul className="border border-line bg-ivory p-3 normal-case tracking-normal shadow-[0_18px_40px_-24px_rgba(67,38,77,0.35)]">
             {item.children!.map((c) => (
               <li key={c.href}>
                 <Link

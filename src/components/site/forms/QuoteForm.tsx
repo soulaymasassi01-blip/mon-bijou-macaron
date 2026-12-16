@@ -90,7 +90,7 @@ export function QuoteForm({
             <label htmlFor="f-inspiration" className="field-label">Image d&apos;inspiration (facultatif)</label>
             <label className="flex min-h-14 cursor-pointer items-center justify-between gap-4 border border-dashed border-line bg-ivory px-4 py-3 text-sm hover:border-cocoa">
               <span className="truncate text-cocoa-soft">{fileName || "Choisir une image (JPG, PNG, WebP — 4 Mo max.)"}</span>
-              <span className="shrink-0 text-[0.7rem] uppercase tracking-[0.16em]">Parcourir</span>
+              <span className="shrink-0 text-[0.95rem]">Parcourir</span>
               <input id="f-inspiration" name="inspiration" type="file" accept="image/jpeg,image/png,image/webp,image/heic" className="sr-only" onChange={(ev) => setFileName(ev.target.files?.[0]?.name ?? "")} />
             </label>
             {e.inspiration ? <p className="mt-1.5 text-sm text-[#a2343f]">{e.inspiration}</p> : null}

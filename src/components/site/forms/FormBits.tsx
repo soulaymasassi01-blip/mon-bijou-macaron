@@ -110,7 +110,7 @@ export function SuccessPanel({ message, onReset }: { message: string; onReset?: 
       <CheckCircle2 className="size-10 text-pistachio-deep" strokeWidth={1.2} aria-hidden />
       <p className="mt-5 font-display text-3xl">Demande envoyée</p>
       <p className="mt-3 max-w-md text-cocoa-soft">{message}</p>
-      {onReset ? <button type="button" onClick={onReset} className="link-underline mt-8 text-[0.74rem] uppercase tracking-[0.18em]">Envoyer une autre demande</button> : null}
+      {onReset ? <button type="button" onClick={onReset} className="link-underline mt-8 text-[0.95rem]">Envoyer une autre demande</button> : null}
     </div>
   );
 }

@@ -24,7 +24,7 @@ export function ProductView({
   hasStores: boolean;
   preview?: boolean;
 }) {
-  const tint = product.flavors[0]?.color_hex ?? "#E9C4C4";
+  const tint = product.flavors[0]?.color_hex ?? "#F0A3AE";
   const whatsapp = settings.features.whatsapp_button && settings.contact.whatsapp ? settings.contact.whatsapp : null;
   const quoteHref = settings.features.events
     ? `/evenements?produit=${product.slug}#devis`
@@ -60,7 +60,7 @@ export function ProductView({
               <ul className="mt-5 flex flex-wrap gap-3" aria-label="Saveurs">
                 {product.flavors.map((f) => (
                   <li key={f.id} className="flex items-center gap-2 text-sm">
-                    <span className="size-3 rounded-full border border-cocoa/10" style={{ background: f.color_hex ?? "#E9C4C4" }} aria-hidden />
+                    <span className="size-3 rounded-full border border-cocoa/10" style={{ background: f.color_hex ?? "#F0A3AE" }} aria-hidden />
                     {f.name}
                   </li>
                 ))}

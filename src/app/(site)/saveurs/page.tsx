@@ -33,11 +33,11 @@ export default async function FlavorsPage() {
               {flavors.map((f) => (
                 <li key={f.id} id={f.slug} className="scroll-mt-28">
                   <div className="relative mx-auto aspect-square w-full max-w-56">
-                    {f.media ? <div className="relative size-full overflow-hidden rounded-full"><MediaImage media={f.media} sizes="224px" /></div> : <MacaronArt shell={f.color_hex ?? "#E9C4C4"} className="size-full" />}
+                    {f.media ? <div className="relative size-full overflow-hidden rounded-full"><MediaImage media={f.media} sizes="224px" /></div> : <MacaronArt shell={f.color_hex ?? "#F0A3AE"} className="size-full" />}
                   </div>
-                  <h2 className="mt-5 text-center text-[1.8rem] italic">{f.name}</h2>
+                  <h2 className="mt-5 text-center text-[1.8rem]">{f.name}</h2>
                   {f.description ? <p className="mt-2 text-center text-sm text-cocoa-soft">{f.description}</p> : null}
-                  <p className="mt-3 text-center"><Link href={`/catalogue?saveur=${f.slug}`} className="link-underline text-[0.7rem] uppercase tracking-[0.18em]">Voir les créations</Link></p>
+                  <p className="mt-3 text-center"><Link href={`/catalogue?saveur=${f.slug}`} className="link-underline text-[0.95rem]">Voir les créations</Link></p>
                 </li>
               ))}
             </ul>

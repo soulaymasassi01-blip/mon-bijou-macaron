@@ -1,32 +1,35 @@
 @import "tailwindcss";
-@import "@fontsource/cormorant-garamond/400.css";
-@import "@fontsource/cormorant-garamond/500.css";
-@import "@fontsource/cormorant-garamond/600.css";
-@import "@fontsource/cormorant-garamond/400-italic.css";
-@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/gilda-display/400.css";
 @import "@fontsource-variable/jost";
 
 /*
- * Design system Mon Bijou Macaron — « L'Écrin »
- * Palette PROVISOIRE (crème, rose poudré, pistache, cacao, champagne) tant que
- * la charte officielle n'est pas fournie. Les valeurs sont surchargées par
- * Paramètres → Couleurs (variables injectées dans <head>).
+ * Design system Mon Bijou Macaron — style « boutique au store rayé »
+ * Repris de la maquette fournie par la propriétaire : encre prune, rose
+ * framboise, bleu aqua et store bleu et blanc des boutiques. Elle n'est pas
+ * présentée comme une charte officielle tant qu'elle n'a pas été validée.
+ * Les valeurs sont surchargées par Paramètres → Couleurs (variables
+ * injectées dans <head>).
+ *
+ * Correspondance des noms historiques : cream/ivory = fond blanc,
+ * powder = rose pâle, rose = framboise, pistachio = aqua,
+ * cocoa = encre prune, champagne = bleu du store.
  */
 @theme {
-  --color-cream: #fbf6ef;
-  --color-ivory: #fffdf9;
-  --color-powder: #e9c4c4;
-  --color-rose: #b86f7c;
-  --color-rose-deep: #8b4654;
-  --color-pistachio: #b9c7a1;
-  --color-pistachio-deep: #5f6f45;
-  --color-cocoa: #3b2621;
-  --color-cocoa-soft: #6b5048;
-  --color-champagne: #c9a86a;
-  --color-champagne-deep: #8a6a2e;
-  --color-line: #e8dccb;
+  --color-cream: #ffffff;
+  --color-ivory: #ffffff;
+  --color-powder: #fbdbe5;
+  --color-rose: #c22d66;
+  --color-rose-deep: #a02152;
+  --color-pistachio: #d1ebf1;
+  --color-pistachio-deep: #1f6b78;
+  --color-cocoa: #43264d;
+  --color-cocoa-soft: #6f5578;
+  --color-champagne: #8ccfdb;
+  --color-champagne-deep: #1f6b78;
+  --color-line: #e6dbe9;
+  --color-sky: #dbe8fa;
 
-  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-display: "Gilda Display", Georgia, "Times New Roman", serif;
   --font-sans: "Jost Variable", "Helvetica Neue", Arial, sans-serif;
 
   --radius-xs: 2px;
@@ -51,24 +54,22 @@
     background: var(--color-cream);
     color: var(--color-cocoa);
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: 1.0625rem;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -0.01em;
+    font-weight: 400;
+    line-height: 1.08;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
   ::selection { background: var(--color-powder); color: var(--color-cocoa); }
   :focus-visible {
-    outline: 2px solid var(--color-rose-deep);
+    outline: 3px solid var(--color-cocoa);
     outline-offset: 3px;
-    border-radius: 2px;
   }
   [dir="rtl"] body { font-family: "Jost Variable", Tahoma, sans-serif; }
 }
@@ -76,21 +77,20 @@
 @layer components {
   .container-page {
     width: 100%;
-    max-width: 88rem;
+    max-width: 77.5rem;
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
   }
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.72rem;
+    font-size: 0.95rem;
     font-weight: 500;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--color-champagne-deep);
+    letter-spacing: 0.02em;
+    color: var(--color-rose-deep);
   }
-  .display-xl { font-size: clamp(2.9rem, 7.2vw, 6.6rem); }
-  .display-lg { font-size: clamp(2.3rem, 4.8vw, 4.4rem); }
-  .display-md { font-size: clamp(1.9rem, 3.2vw, 3rem); }
+  .display-xl { font-size: clamp(2.5rem, 4.4vw, 4rem); }
+  .display-lg { font-size: clamp(2rem, 4.4vw, 3.15rem); }
+  .display-md { font-size: clamp(1.7rem, 3vw, 2.5rem); }
   .lead { font-size: clamp(1.05rem, 1.4vw, 1.2rem); color: var(--color-cocoa-soft); }
 
   /* Boutons */
@@ -99,23 +99,23 @@
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    min-height: 3rem;
-    padding: 0.8rem 1.7rem;
-    font-size: 0.78rem;
+    min-height: 3.125rem;
+    padding: 0.6rem 1.75rem;
+    font-size: 1rem;
     font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    border-radius: var(--radius-xs);
+    border: 1px solid transparent;
+    border-radius: 0;
+    text-align: center;
     transition: background-color 0.35s var(--ease-soft), color 0.35s var(--ease-soft), border-color 0.35s var(--ease-soft);
     cursor: pointer;
     white-space: nowrap;
   }
-  .btn-primary { background: var(--color-cocoa); color: var(--color-ivory); }
-  .btn-primary:hover { background: var(--color-rose-deep); }
-  .btn-outline { border: 1px solid currentColor; color: var(--color-cocoa); }
+  .btn-primary { background: var(--color-rose); border-color: var(--color-rose); color: #fff; }
+  .btn-primary:hover { background: var(--color-rose-deep); border-color: var(--color-rose-deep); }
+  .btn-outline { border-color: var(--color-cocoa); background: #fff; color: var(--color-cocoa); }
   .btn-outline:hover { background: var(--color-cocoa); color: var(--color-ivory); border-color: var(--color-cocoa); }
-  .btn-light { background: var(--color-ivory); color: var(--color-cocoa); }
-  .btn-light:hover { background: var(--color-powder); }
+  .btn-light { background: #fff; border-color: #fff; color: var(--color-cocoa); }
+  .btn-light:hover { background: var(--color-powder); border-color: var(--color-powder); }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
   .link-underline {
@@ -152,19 +152,18 @@
   /* Formulaires publics */
   .field-label {
     display: block;
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-cocoa-soft);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-cocoa);
     margin-bottom: 0.4rem;
   }
   .field {
     width: 100%;
     min-height: 3rem;
     background: var(--color-ivory);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-xs);
-    padding: 0.75rem 0.9rem;
+    border: 1px solid #a892b0;
+    border-radius: 0;
+    padding: 0.65rem 0.9rem;
     font-size: 1rem;
     color: var(--color-cocoa);
     transition: border-color 0.25s;
@@ -177,6 +176,25 @@
   .prose-mbm { white-space: pre-line; }
 
   .img-cover { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Store rayé bleu et blanc, comme celui des boutiques (sous l'en-tête) */
+  .awning {
+    height: 34px;
+    margin-bottom: -34px;
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+    background: repeating-linear-gradient(90deg, var(--color-champagne) 0 40px, #fff 40px 80px);
+    -webkit-mask: linear-gradient(#000 0 0) top/100% 15px no-repeat, radial-gradient(circle at 20px 14px, #000 19.5px, #0000 20px) 0 0/40px 34px repeat-x;
+    mask: linear-gradient(#000 0 0) top/100% 15px no-repeat, radial-gradient(circle at 20px 14px, #000 19.5px, #0000 20px) 0 0/40px 34px repeat-x;
+  }
+  .awning-shade { filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--color-cocoa) 25%, transparent)); }
+  [dir="rtl"] .awning { background-position: right; }
+
+  /* Pastille festonnée, reprise de l'étiquette du logo */
+  .scallop {
+    clip-path: polygon(50% 0%,53.2% .8%,56.2% 2.8%,59% 5%,61.7% 6.3%,64.8% 6.5%,68.2% 6%,71.8% 5.8%,75% 6.7%,77.4% 9%,79% 12.2%,80.3% 15.5%,82% 18%,84.5% 19.7%,87.8% 21%,91% 22.6%,93.3% 25%,94.2% 28.2%,94% 31.8%,93.5% 35.2%,93.7% 38.3%,95% 41%,97.2% 43.8%,99.2% 46.8%,100% 50%,99.2% 53.2%,97.2% 56.2%,95% 59%,93.7% 61.7%,93.5% 64.8%,94% 68.2%,94.2% 71.8%,93.3% 75%,91% 77.4%,87.8% 79%,84.5% 80.3%,82% 82%,80.3% 84.5%,79% 87.8%,77.4% 91%,75% 93.3%,71.8% 94.2%,68.2% 94%,64.8% 93.5%,61.7% 93.7%,59% 95%,56.2% 97.2%,53.2% 99.2%,50% 100%,46.8% 99.2%,43.8% 97.2%,41% 95%,38.3% 93.7%,35.2% 93.5%,31.8% 94%,28.2% 94.2%,25% 93.3%,22.6% 91%,21% 87.8%,19.7% 84.5%,18% 82%,15.5% 80.3%,12.2% 79%,9% 77.4%,6.7% 75%,5.8% 71.8%,6% 68.2%,6.5% 64.8%,6.3% 61.7%,5% 59%,2.8% 56.2%,.8% 53.2%,0% 50%,.8% 46.8%,2.8% 43.8%,5% 41%,6.3% 38.3%,6.5% 35.2%,6% 31.8%,5.8% 28.2%,6.7% 25%,9% 22.6%,12.2% 21%,15.5% 19.7%,18% 18%,19.7% 15.5%,21% 12.2%,22.6% 9%,25% 6.7%,28.2% 5.8%,31.8% 6%,35.2% 6.5%,38.3% 6.3%,41% 5%,43.8% 2.8%,46.8% .8%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

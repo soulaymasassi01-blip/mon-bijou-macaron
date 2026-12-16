@@ -69,7 +69,7 @@ export function BoxBuilder({ boxes, flavors, showPrices, initialSlug }: { boxes:
         <section aria-labelledby="etape-2">
           <div className="flex items-baseline justify-between gap-4">
             <h2 id="etape-2" className="font-display text-3xl"><span className="text-champagne-deep">02.</span> Les saveurs</h2>
-            <button type="button" onClick={() => setCounts({})} className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-cocoa-soft hover:text-cocoa">
+            <button type="button" onClick={() => setCounts({})} className="inline-flex items-center gap-1.5 text-sm text-cocoa-soft hover:text-cocoa">
               <RotateCcw className="size-3.5" aria-hidden /> Vider
             </button>
           </div>
@@ -80,7 +80,7 @@ export function BoxBuilder({ boxes, flavors, showPrices, initialSlug }: { boxes:
           <ul className="mt-5 divide-y divide-line border-y border-line">
             {allowed.map((f) => (
               <li key={f.id} className="flex items-center gap-4 py-3">
-                <span className="size-8 shrink-0 rounded-full border border-cocoa/10" style={{ background: f.color_hex ?? "#E9C4C4" }} aria-hidden />
+                <span className="size-8 shrink-0 rounded-full border border-cocoa/10" style={{ background: f.color_hex ?? "#F0A3AE" }} aria-hidden />
                 <span className="flex-1">
                   <span className="font-display text-xl">{f.name}</span>
                   {showPrices && f.extra_price_millimes ? <span className="ml-2 text-xs text-cocoa-soft">+ {formatPrice(f.extra_price_millimes)} / pièce</span> : null}
@@ -134,7 +134,7 @@ export function BoxBuilder({ boxes, flavors, showPrices, initialSlug }: { boxes:
               <ul className="grid gap-2" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }} aria-label={`${total} sur ${box.capacity} macarons`}>
                 {Array.from({ length: box.capacity }, (_, i) => (
                   <li key={i} className="aspect-square">
-                    {slots[i] ? <MacaronArt shell={slots[i].color_hex ?? "#E9C4C4"} className="size-full" title={slots[i].name} /> : <span className="block size-full rounded-full border border-dashed border-cocoa/15" />}
+                    {slots[i] ? <MacaronArt shell={slots[i].color_hex ?? "#F0A3AE"} className="size-full" title={slots[i].name} /> : <span className="block size-full rounded-full border border-dashed border-cocoa/15" />}
                   </li>
                 ))}
               </ul>

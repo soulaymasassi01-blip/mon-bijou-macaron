@@ -12,7 +12,7 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center border border-line bg-ivory/60 px-6 py-16 text-center">
-      <MacaronArt className="mb-6 w-24" shell="#E9C4C4" />
+      <MacaronArt className="mb-6 w-24" shell="#F0A3AE" />
       <h3 className="text-3xl">{title}</h3>
       {text ? <p className="mt-3 max-w-md text-cocoa-soft">{text}</p> : null}
       {action ? (

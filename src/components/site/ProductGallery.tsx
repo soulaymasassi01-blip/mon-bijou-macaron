@@ -28,7 +28,7 @@ export function ProductGallery({ images, name, tint }: { images: Media[]; name: 
 
   if (!images.length) {
     return (
-      <div className="flex aspect-[4/5] items-center justify-center" style={{ background: `color-mix(in srgb, ${tint} 22%, #FFFDF9)` }}>
+      <div className="flex aspect-[4/5] items-center justify-center" style={{ background: `color-mix(in srgb, ${tint} 22%, #FFFFFF)` }}>
         <MacaronArt shell={tint} className="w-1/2" title={`Illustration — photographie de « ${name} » à venir`} />
       </div>
     );

@@ -5,8 +5,8 @@ import { useId } from "react";
  * photographie de produit). Utilisée tant qu'aucune photo officielle n'est fournie.
  */
 export function MacaronArt({
-  shell = "#E9C4C4",
-  filling = "#FFFDF9",
+  shell = "#F0A3AE",
+  filling = "#FFFFFF",
   className,
   title,
 }: {
@@ -29,10 +29,10 @@ export function MacaronArt({
           <stop offset="0.55" stopColor="#fff" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <ellipse cx="100" cy="138" rx="78" ry="7" fill="#3B2621" opacity="0.08" />
+      <ellipse cx="100" cy="138" rx="78" ry="7" fill="#43264D" opacity="0.08" />
       {/* coque inférieure */}
       <path d="M18 98 C18 86 40 82 100 82 C160 82 182 86 182 98 C182 118 150 128 100 128 C50 128 18 118 18 98Z" fill={shell} />
-      <path d="M18 98 C18 86 40 82 100 82 C160 82 182 86 182 98 C182 118 150 128 100 128 C50 128 18 118 18 98Z" fill="#3B2621" opacity="0.07" />
+      <path d="M18 98 C18 86 40 82 100 82 C160 82 182 86 182 98 C182 118 150 128 100 128 C50 128 18 118 18 98Z" fill="#43264D" opacity="0.07" />
       <g transform="translate(0 84)" stroke={shell} strokeWidth="5" fill="none" strokeLinecap="round">
         <path d={foot} />
       </g>

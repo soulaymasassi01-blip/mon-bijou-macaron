@@ -11,7 +11,7 @@ export function PriceLabel({ millimes, showPrices = true, className }: { millime
 
 export function ProductCard({ product, showPrices = true, priority }: { product: P; showPrices?: boolean; priority?: boolean }) {
   const [first, second] = product.images;
-  const tint = product.flavors[0]?.color_hex ?? "#E9C4C4";
+  const tint = product.flavors[0]?.color_hex ?? "#F0A3AE";
   const details = [
     product.piece_count ? `${product.piece_count} pièce${product.piece_count > 1 ? "s" : ""}` : null,
     product.format && !product.piece_count ? product.format : null,
@@ -36,14 +36,14 @@ export function ProductCard({ product, showPrices = true, priority }: { product:
             ) : null}
           </>
         ) : (
-          <div className="flex size-full items-center justify-center" style={{ background: `color-mix(in srgb, ${tint} 22%, #FFFDF9)` }}>
+          <div className="flex size-full items-center justify-center" style={{ background: `color-mix(in srgb, ${tint} 22%, #FFFFFF)` }}>
             <MacaronArt shell={tint} className="w-1/2 transition-transform duration-700 group-hover:-translate-y-1" />
           </div>
         )}
         <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1.5">
-          {product.is_new ? <span className="bg-ivory/95 px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.18em]">Nouveauté</span> : null}
+          {product.is_new ? <span className="bg-ivory/95 px-2.5 py-1 text-sm">Nouveauté</span> : null}
           {product.availability !== "disponible" ? (
-            <span className="bg-cocoa/85 px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.18em] text-ivory">{AVAILABILITY_LABEL[product.availability]}</span>
+            <span className="bg-cocoa/85 px-2.5 py-1 text-sm text-ivory">{AVAILABILITY_LABEL[product.availability]}</span>
           ) : null}
         </div>
       </div>
@@ -61,7 +61,7 @@ export function ProductCard({ product, showPrices = true, priority }: { product:
           <span className="text-cocoa-soft">{details.join(" · ")}</span>
           <PriceLabel millimes={product.price_millimes} showPrices={showPrices} className="font-medium tabular-nums" />
         </div>
-        <span className="mt-3 text-[0.7rem] uppercase tracking-[0.2em] text-rose-deep">Découvrir</span>
+        <span className="mt-3 text-[0.95rem] text-rose-deep">Découvrir</span>
       </div>
     </article>
   );

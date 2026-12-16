@@ -16,13 +16,13 @@ export function FlavorPalette({ flavors, title, eyebrow, subtitle }: { flavors: 
   const reduce = useReducedMotion();
   if (!flavors.length) return null;
   const f = flavors[active];
-  const color = f.color_hex ?? "#E9C4C4";
+  const color = f.color_hex ?? "#F0A3AE";
 
   return (
     <section
       aria-labelledby="palette-title"
       className="relative overflow-hidden py-20 transition-colors duration-700 md:py-28"
-      style={{ background: `color-mix(in srgb, ${color} 18%, #FBF6EF)` }}
+      style={{ background: `color-mix(in srgb, ${color} 18%, #FFFFFF)` }}
     >
       <div className="container-page grid gap-12 md:grid-cols-12 md:items-center">
         <div className="md:col-span-5">
@@ -39,20 +39,20 @@ export function FlavorPalette({ flavors, title, eyebrow, subtitle }: { flavors: 
                 exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
                 transition={{ duration: 0.45 }}
               >
-                <p className="flex items-center gap-3 text-[0.72rem] uppercase tracking-[0.22em] text-cocoa-soft">
+                <p className="flex items-center gap-3 text-[0.95rem] text-cocoa-soft">
                   <span className="inline-block size-3 rounded-full border border-cocoa/10" style={{ background: color }} />
                   {String(active + 1).padStart(2, "0")} / {String(flavors.length).padStart(2, "0")}
                 </p>
-                <h3 className="mt-3 text-[2.6rem] italic md:text-[3.2rem]">{f.name}</h3>
+                <h3 className="mt-3 text-[2.6rem] md:text-[3.2rem]">{f.name}</h3>
                 {f.description ? <p className="mt-3 max-w-md text-cocoa-soft">{f.description}</p> : null}
                 {!f.is_available ? <p className="mt-3 text-sm text-rose-deep">Momentanément indisponible</p> : null}
                 {f.allergens_verified && f.allergens_info ? (
-                  <p className="mt-4 text-xs text-cocoa-soft"><span className="uppercase tracking-[0.16em]">Allergènes :</span> {f.allergens_info}</p>
+                  <p className="mt-4 text-sm text-cocoa-soft"><span className="">Allergènes :</span> {f.allergens_info}</p>
                 ) : null}
               </motion.div>
             </AnimatePresence>
           </div>
-          <Link href="/saveurs" className="link-underline mt-6 inline-block pb-1 text-[0.74rem] uppercase tracking-[0.2em]">Toutes les saveurs</Link>
+          <Link href="/saveurs" className="link-underline mt-6 inline-block pb-1 text-[0.95rem]">Toutes les saveurs</Link>
         </div>
 
         <div className="md:col-span-7">
@@ -94,9 +94,9 @@ export function FlavorPalette({ flavors, title, eyebrow, subtitle }: { flavors: 
               >
                 <span
                   className={`block size-12 rounded-full border transition-transform duration-300 md:size-14 ${i === active ? "scale-110 border-cocoa" : "border-cocoa/10 group-hover:scale-105"}`}
-                  style={{ background: fl.color_hex ?? "#E9C4C4" }}
+                  style={{ background: fl.color_hex ?? "#F0A3AE" }}
                 />
-                <span className={`max-w-20 text-center text-[0.64rem] uppercase leading-tight tracking-[0.12em] ${i === active ? "text-cocoa" : "text-cocoa-soft"}`}>{fl.name}</span>
+                <span className={`max-w-20 text-center text-sm leading-tight ${i === active ? "text-cocoa" : "text-cocoa-soft"}`}>{fl.name}</span>
               </button>
             ))}
           </div>

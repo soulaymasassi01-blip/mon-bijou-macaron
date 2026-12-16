@@ -12,7 +12,7 @@ export function AnnouncementBar({ banners }: { banners: Banner[] }) {
         {banner.link_href && banner.link_label ? (
           <Link
             href={banner.link_href}
-            className="link-underline uppercase text-powder"
+            className="link-underline text-powder"
             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
             {banner.link_label}

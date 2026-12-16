@@ -14,13 +14,15 @@
 - [ ] Facultatif : supervision (Vercel Analytics/Speed Insights) — à déclarer dans la politique de confidentialité si activé.
 
 ## Contenu (à faire par la marque — voir `informations-manquantes.md`)
-- [ ] Logo, photos et droits.
+- [x] Logo et 50 photos importés depuis la maquette de la propriétaire (médiathèque, étiquette « maquette », droits « autorisé »). Logo, bannière d'accueil, boutique Menzah 5 et couvertures des catégories Coffrets et Macarons glacés assignés.
+- [ ] Rattacher les photos aux produits lors de leur validation ; vérifier les droits de chaque photo (certaines peuvent provenir de banques d'images).
+- [ ] Ajouter le stand Géant Tunis City dans Boutiques si besoin (présent sur la maquette, absent des données).
+- [ ] Confirmer la palette de la maquette comme charte officielle (Paramètres › Couleurs › « Palette validée »).
 - [ ] Validation des 12 brouillons produits (ou suppression), prix boutique.
 - [ ] Boutiques : adresses, horaires, téléphones (trancher La Marsa).
 - [ ] Coordonnées publiques, WhatsApp éventuel.
 - [ ] Mentions légales complètes, puis publication.
 - [ ] Activation des seuls services réellement proposés.
-- [ ] Validation de la palette (ou fourniture de la charte).
 
 ## Hors périmètre actuel (architecture prête)
 - Paiement et commande en ligne.
