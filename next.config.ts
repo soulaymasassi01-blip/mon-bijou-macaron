@@ -39,6 +39,19 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "5mb" },
   },
+  // Le site public est la page de la maquette fournie par la propriétaire
+  // (public/maquette.html + public/img). L'administration reste sous /admin.
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", destination: "/maquette.html" }], afterFiles: [], fallback: [] };
+  },
+  async redirects() {
+    const old = [
+      "/boutiques", "/cadeaux-entreprise", "/catalogue", "/categories/:path*", "/coffrets", "/collections/:path*",
+      "/composer", "/contact", "/creations", "/evenements", "/macarons", "/notre-histoire", "/produits/:path*",
+      "/saveurs/:path*", "/saveurs", "/collections", "/mentions-legales", "/confidentialite", "/maquette.html",
+    ];
+    return old.map((source) => ({ source, destination: "/", permanent: false }));
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

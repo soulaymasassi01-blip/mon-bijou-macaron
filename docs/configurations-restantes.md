@@ -27,3 +27,8 @@
 ## Hors périmètre actuel (architecture prête)
 - Paiement et commande en ligne.
 - Versions arabe (RTL) et anglaise : traductions à fournir.
+
+## Site public = maquette (décembre 2026)
+À la demande de la propriétaire, l'accueil sert exactement la maquette (`public/maquette.html`, images dans `public/img/`). Les anciennes pages publiques (catalogue, coffrets, contact…) redirigent temporairement (307) vers l'accueil ; l'administration `/admin` reste en ligne. Pour revenir au site piloté par l'administration, retirer `rewrites()` et `redirects()` de `next.config.ts` et restaurer `src/app/sitemap.ts`.
+- [ ] Les prix de la maquette sont affichés comme « provisoires, donnés à titre d'exemple » : les confirmer ou les corriger dans `public/maquette.html`.
+- [ ] La page ne contient pas de mentions légales : à ajouter avant une mise en avant publique.
